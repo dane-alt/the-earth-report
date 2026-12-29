@@ -48,6 +48,8 @@ h1{margin:0;font:300 44px/1.1 var(--title);letter-spacing:.05em;text-transform:u
 .li{display:flex}
 .li+.li,.up+.li{border-top:1px solid #ffffff1f}
 .pick{flex:1;min-height:46px;border:0;background:none;text-align:left;padding:7px 14px;font-size:16px;line-height:1.25;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 10px}
+.howto+.li{border-top:1px solid #ffffff1f}
+a.pick{color:inherit;text-decoration:none}
 .pick small{font-size:14px;color:var(--soft)}
 .in{flex:none;width:52px;border:0;border-left:1px solid #ffffff1f;background:none;font-size:24px;line-height:1}
 .li.on .pick{box-shadow:inset 2px 0 0 #8fc4f2}
@@ -228,11 +230,10 @@ figcaption{font-size:14px;color:var(--soft);margin-top:6px}
 <div id="tip" aria-hidden="true"></div>
 <div id="city" aria-hidden="true"><i></i><span></span></div>
 <nav id="menu" aria-label="Menus">
- <button id="glad" type="button" title="Turns the Earth to one piece of good news"><img id="bar" src="good-news.webp" width="960" height="302" alt="Good News"></button><i class="brk"></i>
+ <button id="glad" type="button" title="Turns the Earth to one piece of good news"><img id="bar" src="gold-bar.webp" width="960" height="242" alt="GOOD NEWS"></button><i class="brk"></i>
  <div class="m"><button class="mb" id="bArea" type="button" aria-expanded="false" aria-controls="dArea">Continent<small id="vArea"></small></button><div class="drop" id="dArea" hidden></div></div>
  <div class="m"><button class="mb" id="bDim" type="button" aria-expanded="false" aria-controls="dDim">Topic<small id="vDim"></small></button><div class="drop" id="dDim" hidden></div></div>
  <div class="m"><button class="mb" id="bTime" type="button" aria-expanded="false" aria-controls="dTime">Time frame<small id="vTime"></small></button><div class="drop" id="dTime" hidden></div></div>
- <div class="m ico" id="mHow"><button class="mb ib" id="bHow" type="button" aria-expanded="false" aria-controls="dHow" aria-label="Tutorial" title="Tutorial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5 1.8 9.3 12 14.1l10.2-4.8z"/><path d="M5.8 11.4v4.9c1.6 1.8 3.8 2.7 6.2 2.7s4.6-.9 6.2-2.7v-4.9M22.2 9.3v6"/></svg></button><div class="drop" id="dHow" hidden></div></div>
  <div class="m ico" id="mAsk"><button class="mb ib" id="bAsk" type="button" aria-expanded="false" aria-controls="dAsk" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m15.6 15.6 5.6 5.6"/></svg></button><div class="drop" id="dAsk" hidden><div class="ask"><input id="ask" type="search" aria-label="Search" placeholder="Ask anything" autocomplete="off" enterkeyhint="search"><button id="mic" type="button" aria-label="Speak your search" title="Speak your search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5v3"/></svg><span></span></button></div><ul id="hits" aria-live="polite"></ul></div></div>
  <div class="m ico" id="mMore"><button class="mb ib" id="bMore" type="button" aria-expanded="false" aria-controls="dMore" aria-label="Menu" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><div class="drop" id="dMore" hidden></div></div>
 </nav>
@@ -894,7 +895,7 @@ function frame(t) {
 }
 
 // ---------- the menus on the right ----------
-const MENUS = ['Time', 'Ask', 'Area', 'Dim', 'How', 'More']; let openAt = null;
+const MENUS = ['Time', 'Ask', 'Area', 'Dim', 'More']; let openAt = null;
 function closeMenu(back) { if (listening) { listen(false); try { voice?.stop(); } catch {} } if (!openAt) return; const m = openAt; openAt = null; $('d' + m).hidden = true; $('b' + m).setAttribute('aria-expanded', 'false'); document.body.classList.remove('choosing'); $('hits').textContent = ''; if (back) $('b' + m).focus({ preventScroll: true }); }
 function openMenu(m, path) { const same = openAt === m && !path; closeMenu(); if (same) return; openAt = m; const d = $('d' + m); d.hidden = false; $('b' + m).setAttribute('aria-expanded', 'true'); document.body.classList.add('choosing');
   if (m !== 'Ask') { fill(m, path || (m === 'Area' ? areaPath() : [])); } else { $('ask').value = ''; $('ask').focus(); idea(); }
@@ -905,8 +906,11 @@ function fill(m, path) {
   const d = $('d' + m); d.textContent = ''; d.scrollTop = 0; const pick = o => () => { closeMenu(true); if (S.open) shut(); show(o); }, step = p => e => { e?.stopPropagation(); fill(m, p); d.querySelector('button')?.focus({ preventScroll: true }); };
   const back = (t, p) => { const b = el('button', 'up', '‹ ' + t); b.type = 'button'; b.onclick = step(p); d.append(b); };
   if (!path.length && (m === 'Area' || m === 'Dim')) line(d, 'Search', { note: 'Type or talk', pick: () => openMenu('Ask') });
-  if (m === 'More') { const go = fn => () => { closeMenu(); fn(); }; line(d, 'The report', { note: 'Monthly, six-monthly, yearly', pick: go(() => report('month')) }); line(d, 'All lights as a list', { pick: go(showList) }); line(d, 'How it’s made', { pick: go(() => showMade()) }); return; }
-  if (m === 'How') { const u = el('ol', 'howto'); for (const [b, t] of [['Turn it.', 'Drag the Earth. A quick flick makes it spin.'], ['Zoom.', phone() ? 'Pinch with two fingers.' : 'Scroll, or pinch on a touch screen.'], ['Tap a light.', 'You see what changed there and the source.'], ['Tap Good News.', 'The Earth turns to one good story. Tap again for another.'], ['Choose.', 'Continent, Topic and Time frame change which lights you see.'], ['Search.', 'Type or say a question, such as “trees planted in Vietnam”.']]) { const l = el('li'); l.append(el('b', '', b), ' ' + t); u.append(l); } d.append(u); return; }
+  if (m === 'More') {
+    const go = fn => () => { closeMenu(); fn(); }, out = (name, page) => { const w = el('div', 'li'); w.append(link('https://happinessdata.org/' + page, name, 'pick')); d.append(w); };
+    if (path[0] === 'how') { back('Menu', []); const u = el('ol', 'howto'); for (const [b, t] of [['Turn it.', 'Drag the Earth. A quick flick makes it spin.'], ['Zoom.', phone() ? 'Pinch with two fingers.' : 'Scroll, or pinch on a touch screen.'], ['Tap a light.', 'You see what changed there and the source.'], ['Tap GOOD NEWS.', 'The Earth turns to one good story. Tap again for another.'], ['Choose.', 'Continent, Topic and Time frame change which lights you see.'], ['Search.', 'Type or say a question, such as “trees planted in Vietnam”.']]) { const l = el('li'); l.append(el('b', '', b), ' ' + t); u.append(l); } d.append(u); line(d, 'All lights as a list', { pick: go(showList) }); return; }
+    out('Contact', 'contact'); out('Donate', 'donate'); out('Volunteer', 'volunteer'); line(d, 'Tutorials', { pick: step(['how']), inside: step(['how']) }); line(d, 'The Earth Report', { note: 'Monthly, six-monthly, yearly', pick: go(() => report('month')) }); return;
+  }
   if (m === 'Time') for (const f in FRAMES) line(d, FRAMES[f].name, { on: S.frame === f, pick: () => { closeMenu(true); if (S.open) shut(); show({ frame: f, pin: S.pin }); } });
   if (m === 'Area') {
     const now = S.area?.id || '', reg = i => AREA['r:' + i], [a, b] = path;
@@ -934,7 +938,7 @@ const dimPath = () => { const g = R.groups.find(x => x[1].some(l => l[1] === S.d
 for (const m of MENUS) $('b' + m).onclick = () => openMenu(m);
 document.addEventListener('pointerdown', e => { if (openAt && !$('menu').contains(e.target)) closeMenu(); });
 $('menu').addEventListener('keydown', e => { if (!openAt || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return; const l = [...$('d' + openAt).querySelectorAll('button,input')], i = l.indexOf(document.activeElement); e.preventDefault(); l[clamp(i + (e.key === 'ArrowDown' ? 1 : -1), 0, l.length - 1)]?.focus(); });
-$('glad').onclick = () => goodNews(); $('word').onclick = () => report('month'); if (/^\?capitals\b/.test(location.search)) { $('bar').src = 'good-news-capitals.webp'; $('bar').alt = 'GOOD NEWS'; } 
+$('glad').onclick = () => goodNews(); $('word').onclick = () => report('month'); 
 $('say').onclick = () => { if (S.next) { show({ frame: S.next }, false); return; } if (!S.pts.length) { showList(); return; } const i = lead(); if (S.area?.city && !S.near && S.dim !== 'now') { const c = S.area.one, k = S.pts.findIndex(p => p.code === c); if (k >= 0) { show({ area: 'c:' + c }); return; } } if (i >= 0) choose(i); else if (S.pts.length === 1) choose(0); else showList(); };
 
 // ---------- asking in plain words ----------
