@@ -35,7 +35,6 @@ h1{margin:0;font:300 44px/1.1 var(--title);letter-spacing:.05em;text-transform:u
 .mb:focus-visible{outline-width:1px}
 @media(hover:hover){.mb:hover{color:#fff}}
 .near .mb{color:#fff;text-shadow:0 0 3px #02050d,0 0 8px #02050d,0 0 14px #02050d}
-#menu #mAsk{display:contents}
 .ask{display:flex;align-items:center;gap:4px;padding:10px}
 #mic{flex:none;min-width:44px;height:48px;border:0;background:none;color:var(--soft);display:grid;place-items:center;padding:0 6px}
 #mic svg{width:20px;height:20px}
@@ -83,8 +82,13 @@ h1{margin:0;font:300 44px/1.1 var(--title);letter-spacing:.05em;text-transform:u
 #good{position:fixed;left:max(24px,env(safe-area-inset-left));bottom:max(22px,env(safe-area-inset-bottom));width:min(350px,27vw);z-index:6;background:#060c18e0;border:1px solid var(--line);border-radius:18px;padding:14px 16px 13px;line-height:1.4}
 #good[hidden]{display:none}
 #menu .brk{flex:0 0 100%;height:0;margin:0}
-#glad{width:330px;min-height:50px;margin:0 auto 4px;border:2px solid #ffc24a;border-radius:16px;background:linear-gradient(#1b1a1ce6,#0a1120e6);color:#ffe2a3;font-size:18px;font-weight:600;letter-spacing:.01em;box-shadow:0 0 18px #ffb52e55,inset 0 0 12px #ffc24a22}
-@media(hover:hover){#glad:hover{color:#fff;box-shadow:0 0 28px #ffb52e8c,inset 0 0 14px #ffc24a3d}}
+#glad{position:relative;width:290px;height:50px;margin:0 auto 4px;border:0;background:none;padding:0;border-radius:18px}
+#glad img{position:absolute;left:0;bottom:-2px;width:100%;height:auto;display:block;filter:drop-shadow(0 5px 12px #000b);transition:filter .2s}
+#glad:focus-visible{outline:none}#glad:focus-visible img{outline:2px solid #fff;outline-offset:3px;border-radius:18px}
+@media(hover:hover){#glad:hover img{filter:drop-shadow(0 5px 12px #000b) brightness(1.13)}}
+.ib{display:grid;place-items:center}
+.ib svg{width:25px;height:25px;display:block;filter:drop-shadow(0 0 4px #02050d)}
+.howto{margin:0;padding:12px 16px 12px 36px;font-size:16px;line-height:1.35}.howto li+li{margin-top:9px}.howto b{font-weight:600;color:#fff}
 #good .do{width:100%;min-height:46px;margin:2px 0 8px;border:1.5px solid #ffc24a;border-radius:12px;background:none;color:#ffe2a3;font-weight:600}
 #good .sum{border-left:3px solid #ffc24a;padding-left:12px;margin:2px 0 10px}
 #good small{display:block;font-size:14px;color:var(--good);padding-right:44px}
@@ -176,29 +180,43 @@ figcaption{font-size:14px;color:var(--soft);margin-top:6px}
 #page .act{margin-top:22px}
 #wait{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;color:var(--soft);text-align:center}
 @media(max-width:820px),(max-height:560px){
- #say{left:20px;right:20px;width:auto;bottom:calc(134px + env(safe-area-inset-bottom));text-align:center;background:#060c18c9;border-radius:14px;padding:9px 12px}
+ #say{left:20px;right:20px;width:auto;bottom:calc(154px + env(safe-area-inset-bottom));text-align:center;background:#060c18c9;border-radius:14px;padding:9px 12px}
  #panel{left:0;right:0;top:50%;bottom:0;width:auto;border-radius:20px 20px 0 0;border-width:1px 0 0;padding:16px 18px calc(20px + env(safe-area-inset-bottom))}
  .paneled #menu{display:none}
 }
 @media(max-width:820px) and (orientation:portrait){
- #menu{left:10px;right:10px;width:auto;bottom:max(12px,env(safe-area-inset-bottom));transform:none;gap:7px}
- .m{position:static;flex:1 1 0}
- #mPaper{display:none}
+ #menu{left:10px;right:10px;width:auto;bottom:max(12px,env(safe-area-inset-bottom));transform:none;gap:7px 5px}
+ #menu>.brk{flex-basis:100%}
+ .m{position:static;flex:1 1 auto}
  .mb{width:100%;min-height:50px;padding:4px 2px;border:1px solid #ffffff3d;border-radius:15px;background:#0a1426d9;color:#fff;font-size:14px;line-height:1.2;text-shadow:none}
  .near .mb{text-shadow:none}
- .mb small{font-size:12px;max-width:100%}
+ .mb small{font-size:12px;width:0;min-width:100%;max-width:100%}
  .mb[aria-expanded=true]{background:#1b2c49f2;border-color:#ffffff80}
- #glad{width:100%;margin:0 0 1px}
+ #glad{width:226px;margin:0 auto 1px}
+ .m.ico{flex:0 0 42px}
+ .ib svg{width:22px;height:22px;filter:none}
  .drop{left:0;right:0;transform:none;width:auto;max-width:none;border-radius:18px}
- #good{left:10px;right:10px;width:auto;bottom:calc(132px + env(safe-area-inset-bottom))}
+ #good{left:10px;right:10px;width:auto;bottom:calc(154px + env(safe-area-inset-bottom))}
+}
+@media(max-width:385px) and (orientation:portrait){
+ #menu{gap:7px 4px}
+ .m.ico{flex-basis:36px}
+ .mb{font-size:13px;min-width:0}
+ .ib{min-width:36px;padding:0}
+ .ib svg{width:20px;height:20px}
+}
+@media(max-width:350px) and (orientation:portrait){
+ #menu{gap:7px 3px}
+ .m.ico{flex-basis:32px}
+ .mb{font-size:12px}
+ .ib{min-width:32px}
 }
 @media(max-height:560px) and (orientation:landscape){
  header{top:8px}
  #menu{bottom:4px}
  #say{right:auto;width:210px;bottom:14px;text-align:left}
  #good{width:250px;bottom:12px;padding:10px 12px;max-height:calc(100% - 24px);overflow-y:auto}
- #mPaper{display:none}
- #glad{min-height:42px;font-size:16px}
+ #glad{width:170px;height:42px}
  #panel{left:0;right:auto;top:0;bottom:0;width:44%;border-radius:0;border-width:0 1px 0 0;z-index:6}
 }
 </style>
@@ -210,12 +228,13 @@ figcaption{font-size:14px;color:var(--soft);margin-top:6px}
 <div id="tip" aria-hidden="true"></div>
 <div id="city" aria-hidden="true"><i></i><span></span></div>
 <nav id="menu" aria-label="Menus">
- <button id="glad" type="button" title="Turns the Earth to one piece of good news">Random good news</button><i class="brk"></i>
+ <button id="glad" type="button" title="Turns the Earth to one piece of good news"><img id="bar" src="good-news.webp" width="960" height="302" alt="Good News"></button><i class="brk"></i>
  <div class="m"><button class="mb" id="bArea" type="button" aria-expanded="false" aria-controls="dArea">Continent<small id="vArea"></small></button><div class="drop" id="dArea" hidden></div></div>
  <div class="m"><button class="mb" id="bDim" type="button" aria-expanded="false" aria-controls="dDim">Topic<small id="vDim"></small></button><div class="drop" id="dDim" hidden></div></div>
  <div class="m"><button class="mb" id="bTime" type="button" aria-expanded="false" aria-controls="dTime">Time frame<small id="vTime"></small></button><div class="drop" id="dTime" hidden></div></div>
- <div class="m" id="mPaper"><button class="mb" id="paper" type="button">Report</button></div>
- <div class="m" id="mAsk"><button class="sr" id="bAsk" type="button" tabindex="-1" aria-hidden="true">Search</button><div class="drop" id="dAsk" hidden><div class="ask"><input id="ask" type="search" aria-label="Search" placeholder="Ask anything" autocomplete="off" enterkeyhint="search"><button id="mic" type="button" aria-label="Speak your search" title="Speak your search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5v3"/></svg><span></span></button></div><ul id="hits" aria-live="polite"></ul></div></div>
+ <div class="m ico" id="mHow"><button class="mb ib" id="bHow" type="button" aria-expanded="false" aria-controls="dHow" aria-label="Tutorial" title="Tutorial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5 1.8 9.3 12 14.1l10.2-4.8z"/><path d="M5.8 11.4v4.9c1.6 1.8 3.8 2.7 6.2 2.7s4.6-.9 6.2-2.7v-4.9M22.2 9.3v6"/></svg></button><div class="drop" id="dHow" hidden></div></div>
+ <div class="m ico" id="mAsk"><button class="mb ib" id="bAsk" type="button" aria-expanded="false" aria-controls="dAsk" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m15.6 15.6 5.6 5.6"/></svg></button><div class="drop" id="dAsk" hidden><div class="ask"><input id="ask" type="search" aria-label="Search" placeholder="Ask anything" autocomplete="off" enterkeyhint="search"><button id="mic" type="button" aria-label="Speak your search" title="Speak your search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5v3"/></svg><span></span></button></div><ul id="hits" aria-live="polite"></ul></div></div>
+ <div class="m ico" id="mMore"><button class="mb ib" id="bMore" type="button" aria-expanded="false" aria-controls="dMore" aria-label="Menu" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><div class="drop" id="dMore" hidden></div></div>
 </nav>
 <button id="say" type="button" aria-live="polite" hidden></button>
 <section id="good" aria-label="Good news" aria-live="polite" hidden></section>
@@ -875,8 +894,8 @@ function frame(t) {
 }
 
 // ---------- the menus on the right ----------
-const MENUS = ['Time', 'Ask', 'Area', 'Dim']; let openAt = null;
-function closeMenu(back) { if (listening) { listen(false); try { voice?.stop(); } catch {} } if (!openAt) return; const m = openAt; openAt = null; $('d' + m).hidden = true; $('b' + m).setAttribute('aria-expanded', 'false'); document.body.classList.remove('choosing'); $('hits').textContent = ''; if (back) $(m === 'Ask' ? 'bArea' : 'b' + m).focus({ preventScroll: true }); }
+const MENUS = ['Time', 'Ask', 'Area', 'Dim', 'How', 'More']; let openAt = null;
+function closeMenu(back) { if (listening) { listen(false); try { voice?.stop(); } catch {} } if (!openAt) return; const m = openAt; openAt = null; $('d' + m).hidden = true; $('b' + m).setAttribute('aria-expanded', 'false'); document.body.classList.remove('choosing'); $('hits').textContent = ''; if (back) $('b' + m).focus({ preventScroll: true }); }
 function openMenu(m, path) { const same = openAt === m && !path; closeMenu(); if (same) return; openAt = m; const d = $('d' + m); d.hidden = false; $('b' + m).setAttribute('aria-expanded', 'true'); document.body.classList.add('choosing');
   if (m !== 'Ask') { fill(m, path || (m === 'Area' ? areaPath() : [])); } else { $('ask').value = ''; $('ask').focus(); idea(); }
   d.style.maxHeight = Math.min(560, $('menu').getBoundingClientRect().top - 20) + 'px'; }
@@ -885,7 +904,9 @@ function line(d, name, o) { const r = el('div', 'li' + (o.on ? ' on' : '')), b =
 function fill(m, path) {
   const d = $('d' + m); d.textContent = ''; d.scrollTop = 0; const pick = o => () => { closeMenu(true); if (S.open) shut(); show(o); }, step = p => e => { e?.stopPropagation(); fill(m, p); d.querySelector('button')?.focus({ preventScroll: true }); };
   const back = (t, p) => { const b = el('button', 'up', '‹ ' + t); b.type = 'button'; b.onclick = step(p); d.append(b); };
-  if (!path.length && m !== 'Time') line(d, 'Search', { note: 'Type or talk', pick: () => openMenu('Ask') });
+  if (!path.length && (m === 'Area' || m === 'Dim')) line(d, 'Search', { note: 'Type or talk', pick: () => openMenu('Ask') });
+  if (m === 'More') { const go = fn => () => { closeMenu(); fn(); }; line(d, 'The report', { note: 'Monthly, six-monthly, yearly', pick: go(() => report('month')) }); line(d, 'All lights as a list', { pick: go(showList) }); line(d, 'How it’s made', { pick: go(() => showMade()) }); return; }
+  if (m === 'How') { const u = el('ol', 'howto'); for (const [b, t] of [['Turn it.', 'Drag the Earth. A quick flick makes it spin.'], ['Zoom.', phone() ? 'Pinch with two fingers.' : 'Scroll, or pinch on a touch screen.'], ['Tap a light.', 'You see what changed there and the source.'], ['Tap Good News.', 'The Earth turns to one good story. Tap again for another.'], ['Choose.', 'Continent, Topic and Time frame change which lights you see.'], ['Search.', 'Type or say a question, such as “trees planted in Kenya”.']]) { const l = el('li'); l.append(el('b', '', b), ' ' + t); u.append(l); } d.append(u); return; }
   if (m === 'Time') for (const f in FRAMES) line(d, FRAMES[f].name, { on: S.frame === f, pick: () => { closeMenu(true); if (S.open) shut(); show({ frame: f, pin: S.pin }); } });
   if (m === 'Area') {
     const now = S.area?.id || '', reg = i => AREA['r:' + i], [a, b] = path;
@@ -897,7 +918,6 @@ function fill(m, path) {
     else { back('Globe', []); line(d, reg(a).name, { on: now === 'r:' + a, note: 'The whole continent', pick: pick({ area: 'r:' + a }) }); for (const i of LANDS[a]) line(d, reg(i).name, { on: now === 'r:' + i, pick: pick({ area: 'r:' + i }), inside: step([a, i]) }); const inner = new Set(LANDS[a].flatMap(i => reg(i).codes)); lands(reg(a).codes.filter(c => !inner.has(c)), [a]); }
   }
   if (m === 'Dim') {
-    if (!path.length && phone()) line(d, 'Read the report', { note: 'Monthly, six-monthly, yearly', pick: () => { closeMenu(); report('month'); } });
     const [g, t] = path;
     if (!g) for (const [n, l] of R.groups) { const k = l.filter(x => x[1]).length; line(d, n, { on: l.some(x => x[1] === S.dim), note: k ? '' : 'No figures yet', pick: step([n]), inside: step([n]) }); }
     else if (t) { back(g, [g]); for (const k in KINDS) line(d, k === 'all' ? 'All trees planted' : KINDS[k], { on: S.dim === 'trees' && S.kind === k, pick: () => { closeMenu(true); pickDim('trees', k); } }); }
@@ -914,7 +934,7 @@ const dimPath = () => { const g = R.groups.find(x => x[1].some(l => l[1] === S.d
 for (const m of MENUS) $('b' + m).onclick = () => openMenu(m);
 document.addEventListener('pointerdown', e => { if (openAt && !$('menu').contains(e.target)) closeMenu(); });
 $('menu').addEventListener('keydown', e => { if (!openAt || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return; const l = [...$('d' + openAt).querySelectorAll('button,input')], i = l.indexOf(document.activeElement); e.preventDefault(); l[clamp(i + (e.key === 'ArrowDown' ? 1 : -1), 0, l.length - 1)]?.focus(); });
-$('glad').onclick = () => goodNews(); $('paper').onclick = $('word').onclick = () => report('month'); 
+$('glad').onclick = () => goodNews(); $('word').onclick = () => report('month'); if (/^\?capitals\b/.test(location.search)) { $('bar').src = 'good-news-capitals.webp'; $('bar').alt = 'GOOD NEWS'; } 
 $('say').onclick = () => { if (S.next) { show({ frame: S.next }, false); return; } if (!S.pts.length) { showList(); return; } const i = lead(); if (S.area?.city && !S.near && S.dim !== 'now') { const c = S.area.one, k = S.pts.findIndex(p => p.code === c); if (k >= 0) { show({ area: 'c:' + c }); return; } } if (i >= 0) choose(i); else if (S.pts.length === 1) choose(0); else showList(); };
 
 // ---------- asking in plain words ----------
@@ -1137,11 +1157,11 @@ function form(o) {
 }
 
 addEventListener('resize', () => { S.fly = null; layout(); if (S.area) toArea(); });
-S.yaw = yawFor(-100);
-const start = d => { if (AREA[d?.area]) S.area = AREA[d.area]; if (FRAMES[d?.frame]) S.frame = d.frame; if (d?.dim && (DIM[d.dim] || SUB[d.dim] || d.dim === 'now' || d.dim === 'trees')) S.dim = d.dim; if (d?.kind in KINDS) S.kind = d.kind; show({}, false); layout(); renderer.setAnimationLoop(frame); requestAnimationFrame(() => { S.sized = 0; layout(); });
-  document.fonts?.ready.then(() => { ratio = 0; if (!S.area) { S.sized = 0; layout(); } });
+const FIRST = { lon: 13.46, lat: 50.5 }; // the opening view: Europe in the open part of the screen
+const first = () => { S.yaw = yawFor(FIRST.lon); S.pitch = ((phone() ? 36 : FIRST.lat) - lean(S.big)) * RAD; S.tilt = S.pitch; S.vy = S.vp = S.idle = 0; };
+const start = d => { if (AREA[d?.area]) S.area = AREA[d.area]; if (FRAMES[d?.frame]) S.frame = d.frame; if (d?.dim && (DIM[d.dim] || SUB[d.dim] || d.dim === 'now' || d.dim === 'trees')) S.dim = d.dim; if (d?.kind in KINDS) S.kind = d.kind; show({}, false); layout(); renderer.setAnimationLoop(frame); first(); requestAnimationFrame(() => { S.sized = 0; layout(); first(); });
+  document.fonts?.ready.then(() => { ratio = 0; if (!S.area) { S.sized = 0; layout(); if (!S.fly && !S.good && !hold.size && !S.vy) first(); } });
   json('outlines.json').then(o => { shapes = o; if (!S.area) scatter(); outline(S.area ? S.area.codes : wanted); if (S.area) { toArea(); setPts(); } }).catch(() => {}); };
-setTimeout(() => { if (!S.fly && !S.open && !S.area && !hold.size && !S.vy && !openAt && !S.good && $('read').hidden) toTop(); }, 3400);
 window.claude?.hot?.snapshot?.(() => ({ dim: S.dim, kind: S.kind, frame: S.frame, area: S.area?.id }));
 if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data);
 window.earthReport = { zoom, nearest, frame, renderer, report, form, goodNews, NEWS, told, lean, centerY, layout, fold, dbTest: f => connect(f), S, choose, show, understand, run, question, choice, said, openMenu, area, AREA, get shapes() { return shapes; }, voiceTest: v => { voice = v; asked = true; return { live, settled, ended }; }, brainTest: f => { brain = f; } }; // handle for testing
